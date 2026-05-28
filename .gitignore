@@ -1,0 +1,51 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# === 敏感数据：绝不进 git ===
+# 自用数据库（含真实学生姓名/试卷）
+/data/
+/data.db
+/db.sqlite
+# 历史上传的试卷 / 答题卡 / 公式图片
+/public/uploads/
+# 临时验证脚本（前缀 _ 的）
+/scripts/_*
+
+# Playwright MCP 调试遗留（历史 console log + 临时截图）
+/.playwright-mcp/
+
+# 备份和缓存
+*.bak
+*.backup-*
+/.cache/

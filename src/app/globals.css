@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局变量：三端各自覆盖 --accent */
+:root {
+  --accent: oklch(0.42 0.16 264);
+  --accent-soft: oklch(0.94 0.04 264);
+  --accent-fg: oklch(0.32 0.18 264);
+  --bg: oklch(0.985 0.002 240);
+  --surface: #ffffff;
+  --text: oklch(0.18 0.012 240);
+  --text-mute: oklch(0.58 0.01 240);
+  --border: oklch(0.92 0.005 240);
+}
+
+/* 教师端：深靛蓝、白底 */
+.theme-teacher {
+  --accent: oklch(0.42 0.16 264);
+  --accent-soft: oklch(0.94 0.04 264);
+  --accent-fg: oklch(0.32 0.18 264);
+  --bg: oklch(0.985 0.002 240);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 学生端：活力蓝、浅蓝底 */
+.theme-student {
+  --accent: oklch(0.55 0.19 248);
+  --accent-soft: oklch(0.95 0.04 248);
+  --accent-2: oklch(0.78 0.16 70);
+  --accent-fg: oklch(0.42 0.2 248);
+  --bg: oklch(0.985 0.01 248);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 家长端：墨绿、米白底、宋体感 */
+.theme-parent {
+  --accent: oklch(0.42 0.08 165);
+  --accent-soft: oklch(0.94 0.03 165);
+  --accent-2: oklch(0.62 0.12 65);
+  --accent-fg: oklch(0.32 0.1 165);
+  --bg: oklch(0.975 0.008 90);
+  --text: oklch(0.22 0.02 165);
+  --text-mute: oklch(0.46 0.015 165);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 数字等宽对齐 */
+.font-mono,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 通用：滚动条更细 */
+@layer base {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* 复用组件 class */
+@layer components {
+  /* 教师端卡片 */
+  .card {
+    @apply bg-white border border-n-200 rounded-lg;
+  }
+  /* 移动端卡片，圆角更大 */
+  .card-mobile {
+    @apply bg-white border border-n-200 rounded-2xl;
+  }
+  /* AI 紫卡 */
+  .card-ai {
+    @apply bg-gradient-to-b from-ai-soft to-white border border-ai-soft rounded-lg;
+  }
+  /* chip 通用 */
+  .chip {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  body {
+    background: white !important;
+    margin: 0;
+    padding: 0;
+  }
+  nav,
+  .no-print,
+  .print-hide {
+    display: none !important;
+  }
+  .print-a4 {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: white !important;
+    page-break-inside: avoid;
+  }
+  .print-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+  .print-page-break:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+}
+
+/* 答题卡多页：上一张答题卡之后强制翻页（每个学生一页） */
+.sheet-page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+/* 答题卡字体栈：使用 @fontsource/noto-sans-sc 加载的 "Noto Sans SC"
+ * 这是 @font-face 引入的真实 webfont，Chrome 另存为 PDF 时会自动嵌入字形，
+ * WPS / 其他 PDF 阅读器都能正常显示中文 */
+.answer-sheet,
+.answer-sheet * {
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Heiti SC",
+    Helvetica, Arial, sans-serif;
+}
+/* font-mono 区域（题号、模板号）保留等宽字体 */
+.answer-sheet .font-mono,
+.answer-sheet [class*="font-mono"] {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New",
+    "Noto Sans SC", monospace;
+}
+
+/* 答题卡打印：body 加 .print-answer-sheet 时生效
+ * AnswerSheet 组件自己有 12/14mm 内边距 + 四角定位标记，所以 @page margin 必须为 0
+ * 否则会和组件 padding 叠加，把内容挤变形或溢出 */
+@media print {
+  /* 关键：覆盖默认的 @page margin: 15mm */
+  @page { size: A4; margin: 0; }
+}
+@media print {
+  body.print-answer-sheet {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  /* 只隐藏 chrome 元素（侧边栏 / 头部 / 按钮 bar），不要动 body 直接子元素 */
+  body.print-answer-sheet nav,
+  body.print-answer-sheet aside,
+  body.print-answer-sheet header,
+  body.print-answer-sheet .print-hide {
+    display: none !important;
+  }
+  /* TeacherShell 包了多层布局容器：撑大它们，让 .answer-sheet 能按 210mm 铺满 */
+  body.print-answer-sheet main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    background: white !important;
+  }
+  body.print-answer-sheet main > div,
+  body.print-answer-sheet main > div > div {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+  body.print-answer-sheet .answer-sheet {
+    margin: 0 !important;
+    width: 210mm !important;
+    /* 单张卡时不要强制 297mm，否则可能溢出到第 2 页 */
+    min-height: auto !important;
+    height: auto !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  /* 多张卡（每学生一张）：相邻卡之间翻页 */
+  body.print-answer-sheet .sheet-page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  body.print-answer-sheet, body.print-answer-sheet * {
+    /* 黑色定位方块不被颜色管理灰化 */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

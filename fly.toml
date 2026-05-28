@@ -1,0 +1,53 @@
+# Fly.io 应用配置。
+#
+# 部署：flyctl deploy
+# 看日志：flyctl logs
+# 进容器：flyctl ssh console
+#
+# 第一次部署用 flyctl launch（会问你名字 / region / 是否创建 volume），
+# launch 完了它会自动生成这个文件，下面这份是预填好的参考。
+
+app = "kaijie0074-ai-grading-demo"
+primary_region = "nrt"    # nrt=东京 / sin=新加坡 / hkg=香港。挑离你最近的 region
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  DEMO_MODE = "1"
+  # 让 Next standalone 知道公开域名（用于 cookie secure / redirect base 等）
+  # NEXT_PUBLIC_APP_URL 在第一次 deploy 拿到域名后再 flyctl secrets set 进去
+
+[[mounts]]
+  source = "ai_grading_demo_data"  # volume 名
+  destination = "/app/data"        # 容器内挂载点，sqlite 文件存这里
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"      # 没流量自动停机（省钱）
+  auto_start_machines = true       # 有请求自动起
+  min_machines_running = 0
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 200
+    soft_limit = 100
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"   # 512MB 足够；如果 LibreOffice 部分要 docx 解析，可升到 1024mb
+
+# 健康检查
+[[services]]
+  protocol = "tcp"
+  internal_port = 3000
+  [[services.tcp_checks]]
+    grace_period = "10s"
+    interval = "30s"
+    timeout = "2s"
+
+# 注意：Fly.io 的 cron / scheduled machine 不在 fly.toml 里配，
+# 部署完后用 flyctl machine run 单独创建一个 schedule machine 跑 reset:demo（见 T8）

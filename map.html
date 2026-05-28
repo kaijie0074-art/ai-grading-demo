@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ai-grading-demo 项目地图</title>
+</head>
+<body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:1100px;margin:0 auto;padding:24px;color:#1a1a1a;background:#f8f9fa;line-height:1.6">
+
+<h1 style="margin:0 0 8px;font-size:28px;color:#111">ai-grading-demo 项目地图</h1>
+<p style="margin:0 0 32px;color:#666;font-size:14px">单文件项目索引 · 直接浏览器打开</p>
+
+<!-- 一句话介绍 -->
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+  <h2 style="margin:0 0 8px;font-size:16px;color:#374151">这个项目是干嘛的</h2>
+  <p style="margin:0;font-size:18px;font-weight:600;color:#1d4ed8">AI 驱动的教培机构作业批改与教学辅助平台，覆盖出题、答题、自动批改、错题分析、同类练习、复习任务、家长周报、学生画像、班级学情、跟进任务、教学建议报告全链路。</p>
+</div>
+
+<!-- 技术栈 -->
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+  <h2 style="margin:0 0 12px;font-size:16px;color:#374151">技术栈</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <span style="background:#eff6ff;color:#1d4ed8;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:500">Next.js 14 App Router</span>
+    <span style="background:#f0fdf4;color:#166534;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:500">TypeScript</span>
+    <span style="background:#fefce8;color:#854d0e;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:500">Tailwind CSS</span>
+    <span style="background:#fdf2f8;color:#9d174d;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:500">SQLite (better-sqlite3)</span>
+    <span style="background:#f5f3ff;color:#6d28d9;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:500">Anthropic / OpenAI SDK</span>
+  </div>
+</div>
+
+<!-- 核心库文件 -->
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+  <h2 style="margin:0 0 12px;font-size:16px;color:#374151">核心库文件 src/lib/</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:14px">
+    <tr style="background:#f9fafb"><th style="text-align:left;padding:8px 12px;border-bottom:2px solid #e5e7eb;min-width:180px">文件</th><th style="text-align:left;padding:8px 12px;border-bottom:2px solid #e5e7eb">一句话说明</th></tr>
+    <tr><td style="padding:8px 12px;border-bottom:1px solid #f3f4f6;font-family:monospace;font-size:13px;color:#7c3aed">db.ts</td><td style="padding:8px 12px;border-bottom:1px solid #f3f4f6">SQLite 数据库初始化，所有表结构和迁移逻辑</td></tr>
+    <tr><td style="padding:8px 12px;border-bottom:1px solid #f3f4f6;font-family:monospace;font-size:13px;color:#7c3aed">ai.ts</td><td style="padding:8px 12px;border-bottom:1px solid #f3f4f6">AI 调用封装，generateWrongAnalysis() 错题分析</td></tr>
+    <tr><td style="padding:8px 12px;font-family:monospace;font-size:13px;color:#7c3aed">prompts.ts</td><td style="padding:8px 12px">所有 AI 提示词模板（批改、错题包、周报、解析、练习生成等）</td></tr>
+  </table>
+</div>
+
+<!-- 页面文件 -->
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+  <h2 style="margin:0 0 4px;font-size:16px;color:#374151">页面文件 src/app/</h2>
+  <p style="margin:0 0 16px;font-size:13px;color:#9ca3af">路径省略 src/app 前缀</p>
+
+  <h3 style="margin:16px 0 8px;font-size:14px;color:#059669;border-bottom:2px solid #d1fae5;padding-bottom:4px">教师端 (teacher) — 共享导航布局</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:13px">
+    <tr style="background:#f0fdf4"><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #d1fae5">路由</th><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #d1fae5">作用</th></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">(teacher)/layout.tsx</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">教师端顶部导航栏布局</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/teacher/workbench</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">老师工作台首页：待处理事项、待讲评作业、关注学生</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/dashboard</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">数据看板：班级分析、学生分析、错因统计</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/objective-homeworks</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">客观题作业管理：创建、文档导入、复制、删除</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/objective-homeworks/[id]</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">作业详情：题目、提交列表、批改结果</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/objective-homeworks/[id]/reports</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">作业维度家长报告生成</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/classes</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">班级管理 CRUD</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/classes/[id]</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">班级详情：学生列表、学情统计</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/students</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">学生管理：增删改查、家长查看码</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/students/[id]</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">学生详情：批改记录、错题包、周报</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/students/[id]/profile</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">学生学习面板（教师版）：诊断、薄弱点、错因、AI建议</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/students/wrongbook</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">错题本（教师版）：按知识点聚合、掌握度筛选</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/questions</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">题库管理：PDF/DOCX 导入、AI 解析</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/parent-reports</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">家长周报列表、批量生成、筛选</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/parent-reports/[id]</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">周报详情：A4预览、编辑、导出PDF</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/parent-reports/batch-print</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">批量打印周报</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/report-templates</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">报告模板管理：风格、提示词配置</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/follow-up-tasks</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">课后跟进任务列表：筛选、状态管理</td></tr>
+    <tr><td style="padding:6px 10px;font-family:monospace">/class-teaching-reports</td><td style="padding:6px 10px">班级教学建议报告：AI生成、查看、重新生成</td></tr>
+  </table>
+
+  <h3 style="margin:16px 0 8px;font-size:14px;color:#2563eb;border-bottom:2px solid #dbeafe;padding-bottom:4px">家长端 /p/</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:13px">
+    <tr style="background:#eff6ff"><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #dbeafe">路由</th><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #dbeafe">作用</th></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/p</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">家长登录：班级+学生姓名+6位查看码</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/p/dashboard</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">家长看板：作业列表、周报、学习画像入口</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/p/report/[token]</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">周报详情（分享链接访问）</td></tr>
+    <tr><td style="padding:6px 10px;font-family:monospace">/p/student-profile</td><td style="padding:6px 10px">学生学习面板（家长版）：诊断、薄弱点、建议</td></tr>
+  </table>
+
+  <h3 style="margin:16px 0 8px;font-size:14px;color:#d97706;border-bottom:2px solid #fef3c7;padding-bottom:4px">学生端 /s/ 和其他</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:13px">
+    <tr style="background:#fffbeb"><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #fef3c7">路由</th><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #fef3c7">作用</th></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/s</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">学生登录：选班级+输姓名</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/s/dashboard</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">学生看板：待做作业、已完成作业</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/s/homework/[id]</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">作业答题：逐题作答、提交、查看结果和错题分析</td></tr>
+    <tr><td style="padding:6px 10px;font-family:monospace">/student/wrongbook</td><td style="padding:6px 10px">错题本（学生版）：AI分析、同类练习、掌握状态</td></tr>
+  </table>
+</div>
+
+<!-- API 路由 -->
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+  <h2 style="margin:0 0 4px;font-size:16px;color:#374151">API 路由 src/app/api/</h2>
+  <p style="margin:0 0 16px;font-size:13px;color:#9ca3af">路径省略 /api 前缀</p>
+
+  <table style="width:100%;border-collapse:collapse;font-size:13px">
+    <tr style="background:#f9fafb"><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #e5e7eb;min-width:240px">路径</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #e5e7eb">方法</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #e5e7eb">作用</th></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/grade</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">AI 批改单道主观题</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/objective-homeworks</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET/POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">作业列表和创建</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/objective-homeworks/[id]/submit</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">学生提交作业、自动批改</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/objective-homeworks/[id]/results</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">作业批改结果和统计</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/objective-homeworks/import-document</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">PDF/DOCX AI 解析导入题目</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/objective-homeworks/[id]/generate-reports</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">作业维度批量生成家长周报</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/student-profile</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">学生学习画像数据聚合</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/student-profile/save-ai-summary</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">保存 AI 学生诊断总结</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/teacher/student-profile/generate-suggestion</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">AI 生成教师跟进建议</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/teacher/student-profile/notes</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET/POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">教师备注 CRUD</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/teacher/workbench</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">工作台聚合数据</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/error-reasons</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">错因标签列表</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/objective-submissions/[id]/error-reason</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">PUT</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">教师修改错因标签</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/follow-up-tasks</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET/POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">跟进任务列表和创建</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/follow-up-tasks/generate</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">自动生成跟进任务（7种规则+去重）</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/class-teaching-reports/generate</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">AI 生成班级教学建议报告</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/class-teaching-reports/[id]/regenerate</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">重新生成教学报告</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/parent-reports/weekly</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">按班级+日期范围批量生成周报</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/dashboard</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">数据看板多维度聚合</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/classes</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET/POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">班级 CRUD</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/students</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET/POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">学生 CRUD</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/questions/import-document</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">题库 PDF/DOCX 导入</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/student/wrongbook</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">学生错题本数据</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/student/wrong-analysis</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">GET/POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">AI 错题分析</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/student/generate-practice</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">AI 生成同类练习题</td></tr>
+    <tr><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6;font-family:monospace">/parent/verify</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">POST</td><td style="padding:6px 10px;border-bottom:1px solid #f3f4f6">家长身份验证</td></tr>
+    <tr><td style="padding:6px 10px;font-family:monospace">/report-templates</td><td style="padding:6px 10px">GET/POST</td><td style="padding:6px 10px">报告模板 CRUD</td></tr>
+  </table>
+</div>
+
+<!-- 修改场景 -->
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+  <h2 style="margin:0 0 16px;font-size:16px;color:#374151">常见修改场景：想改 X，动哪些文件</h2>
+
+  <div style="margin-bottom:20px;padding:16px;background:#fef2f2;border-radius:8px;border-left:4px solid #ef4444">
+    <h3 style="margin:0 0 8px;font-size:15px;color:#991b1b">场景 1：改 AI 批改逻辑或提示词</h3>
+    <ul style="margin:0;padding-left:20px;font-size:14px;color:#7f1d1d;line-height:2">
+      <li><code>src/lib/prompts.ts</code> — 提示词文本、输出格式、错因标签</li>
+      <li><code>src/lib/ai.ts</code> — AI 调用逻辑、错因验证</li>
+      <li><code>src/app/api/grade/route.ts</code> — 主观题批改 API</li>
+      <li><code>src/app/api/objective-homeworks/[id]/submit/route.ts</code> — 客观题自动批改</li>
+    </ul>
+  </div>
+
+  <div style="margin-bottom:20px;padding:16px;background:#eff6ff;border-radius:8px;border-left:4px solid #3b82f6">
+    <h3 style="margin:0 0 8px;font-size:15px;color:#1e3a8a">场景 2：改数据库结构（加表或加字段）</h3>
+    <ul style="margin:0;padding-left:20px;font-size:14px;color:#1e3a5f;line-height:2">
+      <li><code>src/lib/db.ts</code> — 所有表定义和迁移逻辑</li>
+      <li>对应的 API 路由文件 — 读写新表/字段</li>
+      <li>对应的页面组件 — 展示新数据</li>
+    </ul>
+  </div>
+
+  <div style="margin-bottom:20px;padding:16px;background:#f0fdf4;border-radius:8px;border-left:4px solid #22c55e">
+    <h3 style="margin:0 0 8px;font-size:15px;color:#14532d">场景 3：改教师端界面或导航</h3>
+    <ul style="margin:0;padding-left:20px;font-size:14px;color:#14532d;line-height:2">
+      <li><code>src/app/(teacher)/layout.tsx</code> — 顶部导航栏</li>
+      <li><code>src/app/globals.css</code> — 全局样式、打印样式</li>
+      <li><code>src/app/(teacher)/</code> 下对应的页面文件</li>
+    </ul>
+  </div>
+
+  <div style="margin-bottom:20px;padding:16px;background:#fdf2f8;border-radius:8px;border-left:4px solid #ec4899">
+    <h3 style="margin:0 0 8px;font-size:15px;color:#831843">场景 4：改家长周报生成或展示</h3>
+    <ul style="margin:0;padding-left:20px;font-size:14px;color:#831843;line-height:2">
+      <li><code>src/lib/prompts.ts</code> — 周报提示词（buildObjectiveParentReportPrompt 等）</li>
+      <li><code>src/app/api/parent-reports/weekly/route.ts</code> — 周期周报生成逻辑</li>
+      <li><code>src/app/api/objective-homeworks/[id]/generate-reports/route.ts</code> — 作业维度报告</li>
+      <li><code>src/app/(teacher)/parent-reports/[id]/page.tsx</code> — 教师端报告编辑</li>
+      <li><code>src/app/p/report/[token]/page.tsx</code> — 家长端报告展示</li>
+    </ul>
+  </div>
+
+  <div style="padding:16px;background:#f5f3ff;border-radius:8px;border-left:4px solid #8b5cf6">
+    <h3 style="margin:0 0 8px;font-size:15px;color:#4c1d95">场景 5：改学生学习面板或数据看板</h3>
+    <ul style="margin:0;padding-left:20px;font-size:14px;color:#4c1d95;line-height:2">
+      <li><code>src/app/api/student-profile/route.ts</code> — 学生画像数据聚合</li>
+      <li><code>src/app/(teacher)/students/[id]/profile/page.tsx</code> — 教师端学生面板</li>
+      <li><code>src/app/p/student-profile/page.tsx</code> — 家长端学生面板</li>
+      <li><code>src/app/api/dashboard/route.ts</code> — 看板数据聚合</li>
+      <li><code>src/app/(teacher)/dashboard/page.tsx</code> — 看板界面</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 数据库表 -->
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+  <h2 style="margin:0 0 12px;font-size:16px;color:#374151">数据库表一览（SQLite）</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;font-size:13px">
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">classes</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">students</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">questions</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">grading_records</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">review_packages</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">objective_homeworks</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">objective_questions</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">objective_submissions</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">objective_answers</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">wrong_question_analyses</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">practice_questions</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">practice_attempts</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">objective_review_packages</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">parent_reports</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">report_templates</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">error_reason_tags</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">student_notes</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">student_ai_profiles</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">follow_up_tasks</span>
+    <span style="padding:6px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-family:monospace">class_teaching_reports</span>
+  </div>
+</div>
+
+<!-- 三端入口 -->
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 24px;margin-bottom:24px">
+  <h2 style="margin:0 0 12px;font-size:16px;color:#374151">三端入口</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center">
+    <div style="padding:16px;background:#eff6ff;border-radius:8px">
+      <div style="font-size:24px;margin-bottom:4px">&#x1F3EB;</div>
+      <div style="font-weight:600;color:#1d4ed8;font-size:15px">教师端</div>
+      <div style="font-size:13px;color:#6b7280;margin-top:4px">/ (默认跳转 /teacher/workbench)</div>
+    </div>
+    <div style="padding:16px;background:#f0fdf4;border-radius:8px">
+      <div style="font-size:24px;margin-bottom:4px">&#x1F468;&#x200D;&#x1F469;&#x200D;&#x1F467;&#x200D;&#x1F466;</div>
+      <div style="font-weight:600;color:#166534;font-size:15px">家长端</div>
+      <div style="font-size:13px;color:#6b7280;margin-top:4px">/p （查看码验证）</div>
+    </div>
+    <div style="padding:16px;background:#fefce8;border-radius:8px">
+      <div style="font-size:24px;margin-bottom:4px">&#x1F9D1;&#x200D;&#x1F393;</div>
+      <div style="font-weight:600;color:#854d0e;font-size:15px">学生端</div>
+      <div style="font-size:13px;color:#6b7280;margin-top:4px">/s （选班级+输姓名）</div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;color:#9ca3af;font-size:12px;margin-top:32px">auto-generated from project source · 2026-05-12</p>
+
+</body>
+</html>
